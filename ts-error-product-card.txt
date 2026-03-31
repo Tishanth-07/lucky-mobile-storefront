@@ -1,0 +1,1 @@
+src/components/ui/ProductCard.tsx(9,10): error TS2724: '"@/data/products"' has no exported member named 'Product'. Did you mean 'products'?

@@ -1,0 +1,6 @@
+src/app/cart/page.tsx(16,72): error TS2339: Property 'quantity' does not exist on type 'CartItem'.
+src/app/cart/page.tsx(17,59): error TS2339: Property 'quantity' does not exist on type 'CartItem'.
+src/components/cart/CartItem.tsx(14,11): error TS2339: Property 'updateQuantity' does not exist on type 'CartContextType'.
+src/components/cart/CartItem.tsx(41,40): error TS2339: Property 'product_id' does not exist on type 'CartItem'.
+src/components/cart/CartItem.tsx(53,25): error TS2339: Property 'quantity' does not exist on type 'CartItem'.
+src/components/cart/CartItem.tsx(58,39): error TS2339: Property 'quantity' does not exist on type 'CartItem'.

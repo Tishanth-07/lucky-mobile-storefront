@@ -1,0 +1,497 @@
+﻿
+> luckymobile@0.1.0 build
+> next build
+
+  Γû▓ Next.js 14.2.5
+
+   Creating an optimized production build ...
+ Γ£ô Compiled successfully
+   Skipping validation of types
+   Skipping linting
+   Collecting page data ...
+   Generating static pages (0/13) ...
+node.exe :  Γ¿» useSearchParams() 
+should be wrapped in a suspense 
+boundary at page "/404". Read more: ht
+tps://nextjs.org/docs/messages/missing
+-suspense-with-csr-bailout
+At C:\Program Files\nodejs\npm.ps1:29 
+char:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSp   
+ ecified: ( Γ¿» useSearchP...ith    
+-csr-bailout:String) [], Remote    
+Exception
+    + FullyQualifiedErrorId : Nativ   
+ eCommandError
+ 
+    at a (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\639.js:1
+26:11564)
+    at c (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\639.js:1
+26:22514)
+    at u (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\325.js:1
+:5886)
+    at C:\Matix Mantra\Lucky Mobile\fr
+ontend\.next\server\chunks\325.js:3:44
+    at Array.map (<anonymous>)
+    at j (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\325.js:3
+:17)
+    at nj (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:46251)
+    at nM (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:47571)
+    at nM (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:61546)
+    at nN (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:64546)
+
+Error occurred prerendering page 
+"/_not-found". Read more: https://next
+js.org/docs/messages/prerender-error
+
+ Γ¿» useSearchParams() should be 
+wrapped in a suspense boundary at 
+page "/profile/orders". Read more: htt
+ps://nextjs.org/docs/messages/missing-
+suspense-with-csr-bailout
+    at a (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\639.js:1
+26:11564)
+    at c (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\639.js:1
+26:22514)
+    at u (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\325.js:1
+:5886)
+    at C:\Matix Mantra\Lucky Mobile\fr
+ontend\.next\server\chunks\325.js:3:44
+    at Array.map (<anonymous>)
+    at j (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\325.js:3
+:17)
+    at nj (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:46251)
+    at nM (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:47571)
+    at nM (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:61546)
+    at nN (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:64546)
+
+Error occurred prerendering page 
+"/profile/orders". Read more: https://
+nextjs.org/docs/messages/prerender-err
+or
+
+ Γ¿» useSearchParams() should be 
+wrapped in a suspense boundary at 
+page "/contact". Read more: https://ne
+xtjs.org/docs/messages/missing-suspens
+e-with-csr-bailout
+    at a (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\639.js:1
+26:11564)
+    at c (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\639.js:1
+26:22514)
+    at u (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\325.js:1
+:5886)
+    at C:\Matix Mantra\Lucky Mobile\fr
+ontend\.next\server\chunks\325.js:3:44
+    at Array.map (<anonymous>)
+    at j (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\325.js:3
+:17)
+    at nj (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:46251)
+    at nM (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:47571)
+    at nM (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:61546)
+    at nN (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:64546)
+
+Error occurred prerendering page 
+"/contact". Read more: https://nextjs.
+org/docs/messages/prerender-error
+
+   Generating static pages (3/13) 
+ Γ¿» useSearchParams() should be 
+wrapped in a suspense boundary at 
+page "/profile". Read more: https://ne
+xtjs.org/docs/messages/missing-suspens
+e-with-csr-bailout
+    at a (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\639.js:1
+26:11564)
+    at c (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\639.js:1
+26:22514)
+    at u (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\325.js:1
+:5886)
+    at C:\Matix Mantra\Lucky Mobile\fr
+ontend\.next\server\chunks\325.js:3:44
+    at Array.map (<anonymous>)
+    at j (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\325.js:3
+:17)
+    at nj (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:46251)
+    at nM (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:47571)
+    at nM (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:61546)
+    at nN (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:64546)
+
+Error occurred prerendering page 
+"/profile". Read more: https://nextjs.
+org/docs/messages/prerender-error
+
+ Γ¿» useSearchParams() should be 
+wrapped in a suspense boundary at 
+page "/about". Read more: https://next
+js.org/docs/messages/missing-suspense-
+with-csr-bailout
+    at a (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\639.js:1
+26:11564)
+    at c (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\639.js:1
+26:22514)
+    at u (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\325.js:1
+:5886)
+    at C:\Matix Mantra\Lucky Mobile\fr
+ontend\.next\server\chunks\325.js:3:44
+    at Array.map (<anonymous>)
+    at j (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\325.js:3
+:17)
+    at nj (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:46251)
+    at nM (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:47571)
+    at nM (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:61546)
+    at nN (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:64546)
+
+Error occurred prerendering page 
+"/about". Read more: https://nextjs.or
+g/docs/messages/prerender-error
+
+ Γ¿» useSearchParams() should be 
+wrapped in a suspense boundary at 
+page "/profile/addresses". Read more: 
+https://nextjs.org/docs/messages/missi
+ng-suspense-with-csr-bailout
+    at a (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\639.js:1
+26:11564)
+    at c (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\639.js:1
+26:22514)
+    at u (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\325.js:1
+:5886)
+    at C:\Matix Mantra\Lucky Mobile\fr
+ontend\.next\server\chunks\325.js:3:44
+    at Array.map (<anonymous>)
+    at j (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\325.js:3
+:17)
+    at nj (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:46251)
+    at nM (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:47571)
+    at nM (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:61546)
+    at nN (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:64546)
+
+Error occurred prerendering page 
+"/profile/addresses". Read more: https
+://nextjs.org/docs/messages/prerender-
+error
+
+   Generating static pages (6/13) 
+ Γ¿» useSearchParams() should be 
+wrapped in a suspense boundary at 
+page "/checkout". Read more: https://n
+extjs.org/docs/messages/missing-suspen
+se-with-csr-bailout
+    at a (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\639.js:1
+26:11564)
+    at c (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\639.js:1
+26:22514)
+    at u (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\325.js:1
+:5886)
+    at C:\Matix Mantra\Lucky Mobile\fr
+ontend\.next\server\chunks\325.js:3:44
+    at Array.map (<anonymous>)
+    at j (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\325.js:3
+:17)
+    at nj (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:46251)
+    at nM (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:47571)
+    at nM (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:61546)
+    at nN (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:64546)
+
+Error occurred prerendering page 
+"/checkout". Read more: https://nextjs
+.org/docs/messages/prerender-error
+
+ Γ¿» useSearchParams() should be 
+wrapped in a suspense boundary at 
+page "/cart". Read more: https://nextj
+s.org/docs/messages/missing-suspense-w
+ith-csr-bailout
+    at a (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\639.js:1
+26:11564)
+    at c (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\639.js:1
+26:22514)
+    at u (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\325.js:1
+:5886)
+    at C:\Matix Mantra\Lucky Mobile\fr
+ontend\.next\server\chunks\325.js:3:44
+    at Array.map (<anonymous>)
+    at j (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\325.js:3
+:17)
+    at nj (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:46251)
+    at nM (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:47571)
+    at nM (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:61546)
+    at nN (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:64546)
+
+Error occurred prerendering page 
+"/cart". Read more: https://nextjs.org
+/docs/messages/prerender-error
+
+ Γ¿» useSearchParams() should be 
+wrapped in a suspense boundary at 
+page "/shop". Read more: https://nextj
+s.org/docs/messages/missing-suspense-w
+ith-csr-bailout
+    at a (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\639.js:1
+26:11564)
+    at c (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\639.js:1
+26:22514)
+    at u (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\325.js:1
+:5886)
+    at C:\Matix Mantra\Lucky Mobile\fr
+ontend\.next\server\chunks\325.js:3:44
+    at Array.map (<anonymous>)
+    at j (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\325.js:3
+:17)
+    at nj (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:46251)
+    at nM (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:47571)
+    at nM (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:61546)
+    at nN (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:64546)
+
+Error occurred prerendering page 
+"/shop". Read more: https://nextjs.org
+/docs/messages/prerender-error
+
+   Generating static pages (9/13) 
+ Γ¿» useSearchParams() should be 
+wrapped in a suspense boundary at 
+page "/profile/wishlist". Read more: h
+ttps://nextjs.org/docs/messages/missin
+g-suspense-with-csr-bailout
+ Γ£ô Generating static pages (13/13)
+    at a (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\639.js:1
+26:11564)
+    at c (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\639.js:1
+26:22514)
+    at u (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\325.js:1
+:5886)
+    at C:\Matix Mantra\Lucky Mobile\fr
+ontend\.next\server\chunks\325.js:3:44
+    at Array.map (<anonymous>)
+    at j (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\325.js:3
+:17)
+    at nj (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:46251)
+    at nM (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:47571)
+    at nM (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:61546)
+    at nN (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:64546)
+
+Error occurred prerendering page 
+"/profile/wishlist". Read more: https:
+//nextjs.org/docs/messages/prerender-e
+rror
+
+ Γ¿» useSearchParams() should be 
+wrapped in a suspense boundary at 
+page "/". Read more: https://nextjs.or
+g/docs/messages/missing-suspense-with-
+csr-bailout
+    at a (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\639.js:1
+26:11564)
+    at c (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\639.js:1
+26:22514)
+    at u (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\325.js:1
+:5886)
+    at C:\Matix Mantra\Lucky Mobile\fr
+ontend\.next\server\chunks\325.js:3:44
+    at Array.map (<anonymous>)
+    at j (C:\Matix Mantra\Lucky Mobile
+\frontend\.next\server\chunks\325.js:3
+:17)
+    at nj (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:46251)
+    at nM (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:47571)
+    at nM (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:61546)
+    at nN (C:\Matix Mantra\Lucky Mobil
+e\frontend\node_modules\next\dist\comp
+iled\next-server\app-page.runtime.prod
+.js:12:64546)
+
+Error occurred prerendering page "/". 
+Read more: https://nextjs.org/docs/mes
+sages/prerender-error
+
+
+> Export encountered errors on 
+following paths:
+	/_not-found/page: /_not-found
+	/about/page: /about
+	/cart/page: /cart
+	/checkout/page: /checkout
+	/contact/page: /contact
+	/page: /
+	/profile/addresses/page: 
+/profile/addresses
+	/profile/orders/page: /profile/orders
+	/profile/page: /profile
+	/profile/wishlist/page: 
+/profile/wishlist
+	/shop/page: /shop
