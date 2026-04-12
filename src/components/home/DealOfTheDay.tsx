@@ -90,7 +90,7 @@ export default function DealOfTheDay() {
             </div>
 
             {/* Discount ribbon */}
-            <div className="absolute top-4 right-4 bg-lm-accent text-white font-black text-[13px] px-8 py-1 rotate-[15deg] rounded-[4px]">
+            <div className="absolute top-4 right-4 bg-red-500 text-white font-black text-[13px] px-8 py-1 rotate-[15deg] rounded-[4px]">
               -{deal.discount}% OFF
             </div>
           </div>

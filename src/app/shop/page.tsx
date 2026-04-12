@@ -155,7 +155,7 @@ function ShopContent() {
             >
               <span className="text-[13px] font-medium text-lm-ink">In Stock Only</span>
               <div className={`w-[36px] h-[20px] rounded-full transition-all p-[2px] ${
-                inStockOnly ? 'bg-lm-accent' : 'bg-lm-border'
+                inStockOnly ? 'bg-lm-ink' : 'bg-lm-border'
               }`}>
                 <div className={`w-[16px] h-[16px] bg-white rounded-full shadow-sm transition-transform ${
                   inStockOnly ? 'translate-x-[16px]' : ''

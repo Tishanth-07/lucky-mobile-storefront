@@ -309,7 +309,7 @@ export default function ProductDetail({ product }: ProductDetailProps) {
                       <span className="font-mono text-[15px] text-lm-muted/50 line-through tabular-nums">
                         Rs. {product.originalPrice.toLocaleString()}
                       </span>
-                      <span className="bg-lm-accent/10 text-lm-accent text-[11px] font-bold px-2 py-[2px] rounded-[4px]">
+                      <span className="bg-[#F0EDE8] text-[#4a4845] text-[11px] font-bold px-2 py-[2px] rounded-[4px]">
                         -{product.discount}%
                       </span>
                     </>
@@ -422,7 +422,7 @@ export default function ProductDetail({ product }: ProductDetailProps) {
                 showToast({ title: 'Added to compare', sub: product.name, type: 'info' })
               }}
               className={`flex items-center gap-1.5 text-[12px] font-medium transition-colors ${
-                inCompare ? 'text-lm-accent' : 'text-lm-muted hover:text-lm-ink'
+                inCompare ? 'text-lm-ink font-bold' : 'text-lm-muted hover:text-lm-ink'
               }`}
             >
               <GitCompareArrows size={14} />

@@ -61,7 +61,7 @@ export default function InstalmentBand() {
                   onClick={() => setSelectedMonth(m)}
                   className={`px-4 py-2 rounded-[8px] text-[13px] font-bold transition-all duration-200 ${
                     m === selectedMonth
-                      ? 'bg-lm-accent text-white'
+                      ? 'bg-white text-lm-ink'
                       : 'bg-white/[.08] text-white/60 hover:bg-white/[.15]'
                   }`}
                 >

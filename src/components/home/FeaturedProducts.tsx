@@ -31,19 +31,26 @@ export default function FeaturedProducts() {
             </h2>
           </div>
 
-          {/* Tab pills */}
-          <div className="flex gap-2">
+          {/* Tab bar */}
+          <div className="flex gap-0 border-b border-lm-border">
             {tabs.map(tab => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`rounded-full px-4 py-1.5 text-[13px] font-medium transition-all duration-200 ${
+                className={`relative pb-3 px-5 text-[14px] font-medium transition-colors ${
                   tab === activeTab
-                    ? 'bg-lm-ink text-lm-white'
-                    : 'bg-white border border-lm-border text-lm-muted hover:border-lm-ink hover:text-lm-ink'
+                    ? 'text-lm-ink'
+                    : 'text-[#787570] hover:text-lm-ink'
                 }`}
               >
                 {tab}
+                {tab === activeTab && (
+                  <motion.div
+                    layoutId="featured-tab-underline"
+                    className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-lm-ink rounded-full"
+                    transition={{ type: 'spring', stiffness: 600, damping: 40 }}
+                  />
+                )}
               </button>
             ))}
           </div>

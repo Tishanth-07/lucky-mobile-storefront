@@ -42,7 +42,7 @@ export default function PromoBanner() {
         {/* Card 2 — Same-Day Delivery */}
         <motion.div
           variants={fadeInUp}
-          className="bg-lm-accent text-white rounded-[20px] p-10 relative overflow-hidden"
+          className="bg-[#1B5E20] text-white rounded-[20px] p-10 relative overflow-hidden"
         >
           <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/[.08]" />
 

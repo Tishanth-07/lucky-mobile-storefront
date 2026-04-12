@@ -64,14 +64,10 @@ export default function Navbar({ onOpenMegaMenu, onOpenCart, onOpenSearch }: Nav
         <div className="max-w-content mx-auto px-6 h-full flex items-center gap-4">
           {/* Logo */}
           <Link href="/" className="flex-shrink-0">
-            {isState0 ? (
-              <span className="font-display font-bold text-[24px] text-white">Lucky</span>
-            ) : (
-              <span className="font-display font-bold text-[22px] tracking-[-0.5px]">
-                <span className="text-lm-ink">Lucky</span>
-                <span className="text-lm-accent">Mobile</span>
-              </span>
-            )}
+            <span className={`font-display font-bold text-[22px] tracking-[-0.5px]`}>
+              <span className={isState0 ? 'text-white' : 'text-lm-ink'}>Lucky</span>
+              <span className="text-lm-accent">Mobile</span>
+            </span>
           </Link>
 
           {/* Browse Button */}

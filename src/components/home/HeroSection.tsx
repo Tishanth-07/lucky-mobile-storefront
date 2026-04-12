@@ -173,7 +173,7 @@ export default function HeroSection() {
 
               <Link
                 href={phone.slug}
-                className="font-body text-[14px] font-medium text-lm-ink underline underline-offset-[3px] hover:text-lm-accent transition-colors"
+                className="font-body text-[14px] font-medium text-lm-ink underline underline-offset-[3px] hover:text-lm-muted transition-colors"
               >
                 View details →
               </Link>

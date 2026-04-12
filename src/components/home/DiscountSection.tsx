@@ -58,7 +58,7 @@ export default function DiscountSection() {
                   </div>
 
                   {/* Discount Badge */}
-                  <span className="absolute top-4 left-4 bg-lm-accent text-white text-[12px] font-black px-3 py-1 rounded-[6px]">
+                  <span className="absolute top-4 left-4 bg-red-500 text-white text-[12px] font-black px-3 py-1 rounded-[6px]">
                     -{featured.discount}% OFF
                   </span>
                 </div>
@@ -114,7 +114,7 @@ export default function DiscountSection() {
                           <span className="font-mono font-bold text-[15px] text-lm-ink">
                             Rs. {deal.price.toLocaleString()}
                           </span>
-                          <span className="bg-[#FEF3E2] text-[#92400E] text-[10px] font-bold px-1.5 py-[1px] rounded-[4px]">
+                          <span className="bg-[#F0EDE8] text-[#4a4845] text-[10px] font-bold px-1.5 py-[1px] rounded-[4px]">
                             -{deal.discount}%
                           </span>
                         </div>

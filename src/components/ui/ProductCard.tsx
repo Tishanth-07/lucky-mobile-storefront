@@ -107,7 +107,7 @@ export default function ProductCard({ product, variant = 'grid' }: ProductCardPr
                 Rs. {displayPrice.toLocaleString()}
               </span>
               {hasDiscount && (
-                <span className="text-[11px] font-bold text-lm-accent">-{product.discount}%</span>
+                <span className="text-[11px] font-bold text-[#4a4845]">-{product.discount}%</span>
               )}
             </div>
           </div>
@@ -282,7 +282,7 @@ export default function ProductCard({ product, variant = 'grid' }: ProductCardPr
                   <span className="font-mono text-[12px] text-lm-muted/60 line-through tabular-nums">
                     Rs. {product.originalPrice.toLocaleString()}
                   </span>
-                  <span className="bg-lm-accent/10 text-lm-accent text-[10px] font-bold px-1.5 py-[2px] rounded-[4px]">
+                  <span className="bg-[#F0EDE8] text-[#4a4845] text-[10px] font-bold px-1.5 py-[2px] rounded-[4px]">
                     -{product.discount}%
                   </span>
                 </>

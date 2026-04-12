@@ -254,7 +254,7 @@ export default function CategoryNav({ isOpen, onClose }: CategoryNavProps) {
                     onClick={() => setActiveIdx(i)}
                     className={`w-full py-[11px] px-5 cursor-pointer flex justify-between items-center border-l-[3px] transition-all duration-150 ${
                       i === activeIdx
-                        ? 'border-lm-accent bg-white text-lm-ink'
+                        ? 'border-lm-ink bg-white text-lm-ink'
                         : 'border-transparent text-lm-muted hover:text-lm-ink'
                     }`}
                   >
