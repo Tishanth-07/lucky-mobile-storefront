@@ -29,12 +29,19 @@ export default function ProductInfo({ product }: Props) {
 
   const handleAddToCart = () => {
     addToCart(product, qty, selectedVariant)
-    showToast(`${product.name} added to cart`, 'success')
+    showToast({
+      title: 'Added to cart',
+      sub: `${product.name} · ${selectedVariant.storage} · ${selectedVariant.color}`,
+      type: 'cart',
+    })
   }
 
   const handleWishlist = () => {
     toggleWishlist(product.id)
-    showToast(wishlisted ? 'Removed from wishlist' : 'Added to wishlist', wishlisted ? 'info' : 'success')
+    showToast({
+      title: wishlisted ? 'Removed from wishlist' : 'Added to wishlist',
+      type: wishlisted ? 'info' : 'wish'
+    })
   }
 
   const hasDiscount = product.originalPrice > product.price

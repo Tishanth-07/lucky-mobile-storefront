@@ -1,179 +1,293 @@
 'use client'
-import { useEffect, useMemo, useState } from 'react'
-import { useRouter, useSearchParams } from 'next/navigation'
-import FilterSidebar, { FilterState } from '@/components/shop/FilterSidebar'
-import ShopGrid   from '@/components/shop/ShopGrid'
-import SortBar    from '@/components/shop/SortBar'
-import Breadcrumb from '@/components/ui/Breadcrumb'
+import { useState, useMemo, Suspense } from 'react'
+import { useSearchParams } from 'next/navigation'
+import { motion } from 'framer-motion'
+import { LayoutGrid, LayoutList, ChevronDown, SlidersHorizontal, X } from 'lucide-react'
 import { products } from '@/data/products'
+import ProductCard from '@/components/ui/ProductCard'
+import { Skeleton, ProductCardSkeleton } from '@/components/ui/Skeleton'
+import { staggerContainer, fadeInUp } from '@/lib/animations'
 
-const defaultFilters: FilterState = { brand: '', category: '', minPrice: 0, maxPrice: 0, sort: 'featured' }
+const brands = ['Apple', 'Samsung', 'Xiaomi', 'OPPO', 'Vivo', 'Infinix', 'Meizu', 'Honor']
+const storageOpts = ['64GB', '128GB', '256GB', '512GB', '1TB']
+const sortOptions = ['Popular', 'Price: Low to High', 'Price: High to Low', 'Newest', 'Biggest Discount', 'Best Rated']
 
-import { Suspense } from 'react'
-
-function ShopPageContent() {
+function ShopContent() {
   const searchParams = useSearchParams()
-  const router       = useRouter()
-  const [filters, setFilters]           = useState<FilterState>(defaultFilters)
-  const [viewMode, setViewMode]         = useState<'grid' | 'list'>('grid')
-  const [mobileSidebar, setMobileSidebar] = useState(false)
-  const [currentPage, setCurrentPage]   = useState(1)
-
-  const searchQuery = (searchParams.get('search') || '').toLowerCase()
-  const saleOnly    = searchParams.get('sale') === 'true'
-
-  useEffect(() => {
-    const brand    = searchParams.get('brand')    || ''
-    const category = searchParams.get('category') || ''
-    setFilters(prev => ({ ...prev, brand, category }))
-  }, [searchParams])
+  const [selectedBrands, setSelectedBrands] = useState<string[]>([])
+  const [priceRange, setPriceRange] = useState<[number, number]>([0, 600000])
+  const [selectedStorage, setSelectedStorage] = useState<string[]>([])
+  const [inStockOnly, setInStockOnly] = useState(false)
+  const [sortBy, setSortBy] = useState('Popular')
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
+  const [showFilters, setShowFilters] = useState(false)
 
   const filtered = useMemo(() => {
-    let r = [...products]
-    if (searchQuery) r = r.filter(p =>
-      [p.name, p.brand, p.category, p.subCategory].join(' ').toLowerCase().includes(searchQuery)
+    let result = [...products]
+
+    // URL param filters
+    const brand = searchParams.get('brand')
+    if (brand) {
+      result = result.filter(p => p.brand.toLowerCase() === brand.toLowerCase())
+    }
+
+    const category = searchParams.get('category')
+    if (category) {
+      result = result.filter(p => p.category === category)
+    }
+
+    // User filters
+    if (selectedBrands.length > 0) {
+      result = result.filter(p => selectedBrands.includes(p.brand))
+    }
+    result = result.filter(p => p.price >= priceRange[0] && p.price <= priceRange[1])
+    if (inStockOnly) {
+      result = result.filter(p => p.inStock)
+    }
+
+    // Sort
+    switch (sortBy) {
+      case 'Price: Low to High': result.sort((a, b) => a.price - b.price); break
+      case 'Price: High to Low': result.sort((a, b) => b.price - a.price); break
+      case 'Newest': result.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0)); break
+      case 'Biggest Discount': result.sort((a, b) => b.discount - a.discount); break
+      case 'Best Rated': result.sort((a, b) => b.rating - a.rating); break
+      default: result.sort((a, b) => b.soldCount - a.soldCount); break
+    }
+
+    return result
+  }, [selectedBrands, priceRange, inStockOnly, sortBy, searchParams])
+
+  const toggleBrand = (brand: string) => {
+    setSelectedBrands(prev =>
+      prev.includes(brand) ? prev.filter(b => b !== brand) : [...prev, brand]
     )
-    if (filters.brand)    r = r.filter(p => p.brand    === filters.brand)
-    if (filters.category) r = r.filter(p => p.category === filters.category)
-    if (saleOnly)         r = r.filter(p => p.originalPrice > p.price)
-    if (filters.minPrice) r = r.filter(p => p.price >= filters.minPrice)
-    if (filters.maxPrice) r = r.filter(p => p.price <= filters.maxPrice)
-    switch (filters.sort) {
-      case 'price-low':  r.sort((a, b) => a.price  - b.price);  break
-      case 'price-high': r.sort((a, b) => b.price  - a.price);  break
-      case 'rating':     r.sort((a, b) => b.rating - a.rating); break
-      case 'new':        r.sort((a, b) => Number(b.isNew) - Number(a.isNew)); break
-      default:           r.sort((a, b) => Number(b.isFeatured) - Number(a.isFeatured))
-    }
-    return r
-  }, [filters, searchQuery, saleOnly])
+  }
 
-  useEffect(() => { setCurrentPage(1) }, [filters, searchQuery, saleOnly])
-
-  const perPage    = 9
-  const totalPages = Math.max(1, Math.ceil(filtered.length / perPage))
-  const paginated  = filtered.slice((currentPage - 1) * perPage, currentPage * perPage)
-  const clear      = () => { setFilters(defaultFilters); setCurrentPage(1); router.push('/shop') }
-
-  // Build pagination numbers — show 1 2 3 … 12 pattern
-  const paginationPages = () => {
-    const pages: (number | '...')[] = []
-    if (totalPages <= 5) {
-      for (let i = 1; i <= totalPages; i++) pages.push(i)
-    } else {
-      pages.push(1, 2, 3)
-      if (currentPage > 4) pages.push('...')
-      if (currentPage > 3 && currentPage < totalPages - 1) pages.push(currentPage)
-      pages.push('...')
-      pages.push(totalPages)
-    }
-    return pages
+  const toggleStorage = (s: string) => {
+    setSelectedStorage(prev =>
+      prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s]
+    )
   }
 
   return (
-    <div className="lm-container py-8">
-      <Breadcrumb items={[
-        { label: 'Home',     href: '/' },
-        { label: 'Catalog',  href: '/shop' },
-        { label: filters.brand || filters.category || 'Smartphones' },
-      ]} />
+    <div className="max-w-content mx-auto px-6 py-10">
+      {/* Page Header */}
+      <div className="mb-8">
+        <h1 className="font-display font-bold text-[36px] tracking-[-1px] text-lm-ink">Shop</h1>
+        <p className="font-body text-[15px] text-lm-muted mt-1">Browse our full range of genuine products</p>
+      </div>
 
-      <div className="flex gap-7">
-        {/* ── LEFT SIDEBAR ─────────────────────────── */}
-        <div className="hidden md:block w-[220px] flex-shrink-0">
-          <FilterSidebar filters={filters} onChange={setFilters} onReset={clear} />
-        </div>
-
-        {/* ── MAIN CONTENT ─────────────────────────── */}
-        <div className="flex-1 min-w-0">
-          <SortBar
-            total={filtered.length}
-            sort={filters.sort}
-            onSort={s => setFilters(p => ({ ...p, sort: s }))}
-            view={viewMode}
-            onView={setViewMode}
-          />
-
-          {filtered.length === 0 ? (
-            <div className="text-center py-24">
-              <p className="text-[20px] font-bold mb-2" style={{ fontFamily: 'var(--font-poppins), sans-serif', color: 'var(--c-text)' }}>
-                No products found
-              </p>
-              <p className="text-[14px] mb-5" style={{ color: 'var(--c-text-2)' }}>
-                Try adjusting your filters or search terms.
-              </p>
-              <button onClick={clear} className="btn-primary">Clear Filters</button>
+      <div className="flex gap-6">
+        {/* Filter Sidebar — Desktop */}
+        <aside className="w-[240px] flex-shrink-0 hidden lg:block">
+          {/* Depth Model: Structural (bg-lm-surface) */}
+          <div className="bg-lm-surface rounded-[16px] p-5 sticky top-[100px]">
+            {/* Brand */}
+            <h4 className="text-[12px] font-black uppercase tracking-[0.1em] text-lm-muted mb-3">Brand</h4>
+            <div className="flex flex-col gap-1.5 mb-4">
+              {brands.map(brand => (
+                <button
+                  key={brand}
+                  onClick={() => toggleBrand(brand)}
+                  className="flex items-center gap-2 py-1.5 cursor-pointer group"
+                >
+                  <div className={`w-4 h-4 rounded-[3px] border flex items-center justify-center transition-all ${
+                    selectedBrands.includes(brand)
+                      ? 'bg-lm-ink border-lm-ink'
+                      : 'border-lm-border bg-white group-hover:border-lm-ink'
+                  }`}>
+                    {selectedBrands.includes(brand) && (
+                      <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                        <path d="M1 4L3.5 6.5L9 1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    )}
+                  </div>
+                  <span className="text-[13px] font-medium text-lm-ink">{brand}</span>
+                </button>
+              ))}
             </div>
-          ) : (
-            <>
-              <ShopGrid products={paginated} view={viewMode} />
 
-              {/* ── PAGINATION — Figma Image 2: ‹ 1 2 3 … 12 › ── */}
-              {totalPages > 1 && (
-                <div className="flex items-center justify-center gap-1.5 mt-10">
-                  <button
-                    onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
-                    disabled={currentPage === 1}
-                    className="w-9 h-9 flex items-center justify-center rounded-full transition-all disabled:opacity-30"
-                    style={{ border: '1.5px solid var(--c-border)', color: 'var(--c-text-2)' }}
-                  >
-                    ‹
-                  </button>
+            <div className="border-b border-lm-border/50 my-4" />
 
-                  {paginationPages().map((page, i) =>
-                    page === '...' ? (
-                      <span key={`dots-${i}`} className="w-9 h-9 flex items-center justify-center text-[13px]" style={{ color: 'var(--c-text-3)' }}>
-                        …
-                      </span>
-                    ) : (
-                      <button
-                        key={page}
-                        onClick={() => setCurrentPage(page as number)}
-                        className="w-9 h-9 rounded-full text-[13px] font-semibold transition-all"
-                        style={{
-                          background:  currentPage === page ? 'var(--c-midnight)' : 'transparent',
-                          color:       currentPage === page ? '#fff' : 'var(--c-text-2)',
-                          border:      currentPage === page ? 'none' : '1.5px solid var(--c-border)',
-                        }}
-                      >
-                        {page}
-                      </button>
-                    )
-                  )}
+            {/* Price Range */}
+            <h4 className="text-[12px] font-black uppercase tracking-[0.1em] text-lm-muted mb-3">Price Range</h4>
+            <input
+              type="range"
+              min={0}
+              max={600000}
+              step={5000}
+              value={priceRange[1]}
+              onChange={e => setPriceRange([priceRange[0], parseInt(e.target.value)])}
+              className="w-full accent-lm-ink mb-2"
+            />
+            <div className="flex justify-between">
+              <span className="font-mono text-[13px] font-medium">Rs. {priceRange[0].toLocaleString()}</span>
+              <span className="font-mono text-[13px] font-medium">Rs. {priceRange[1].toLocaleString()}</span>
+            </div>
 
-                  <button
-                    onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
-                    disabled={currentPage === totalPages}
-                    className="w-9 h-9 flex items-center justify-center rounded-full transition-all disabled:opacity-30"
-                    style={{ border: '1.5px solid var(--c-border)', color: 'var(--c-text-2)' }}
-                  >
-                    ›
-                  </button>
-                </div>
-              )}
-            </>
+            <div className="border-b border-lm-border/50 my-4" />
+
+            {/* Storage */}
+            <h4 className="text-[12px] font-black uppercase tracking-[0.1em] text-lm-muted mb-3">Storage</h4>
+            <div className="flex flex-wrap gap-2 mb-4">
+              {storageOpts.map(s => (
+                <button
+                  key={s}
+                  onClick={() => toggleStorage(s)}
+                  className={`px-3 py-1.5 rounded-full text-[12px] font-medium border transition-all ${
+                    selectedStorage.includes(s)
+                      ? 'bg-lm-ink text-lm-white border-lm-ink'
+                      : 'border-lm-border bg-white text-lm-muted hover:border-lm-ink hover:text-lm-ink'
+                  }`}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+
+            <div className="border-b border-lm-border/50 my-4" />
+
+            {/* In Stock */}
+            <button
+              onClick={() => setInStockOnly(!inStockOnly)}
+              className="flex items-center justify-between w-full py-2"
+            >
+              <span className="text-[13px] font-medium text-lm-ink">In Stock Only</span>
+              <div className={`w-[36px] h-[20px] rounded-full transition-all p-[2px] ${
+                inStockOnly ? 'bg-lm-accent' : 'bg-lm-border'
+              }`}>
+                <div className={`w-[16px] h-[16px] bg-white rounded-full shadow-sm transition-transform ${
+                  inStockOnly ? 'translate-x-[16px]' : ''
+                }`} />
+              </div>
+            </button>
+
+            <div className="border-b border-lm-border/50 my-4" />
+
+            {/* Clear All */}
+            <button
+              onClick={() => {
+                setSelectedBrands([])
+                setPriceRange([0, 600000])
+                setSelectedStorage([])
+                setInStockOnly(false)
+              }}
+              className="text-center text-lm-muted text-[13px] font-medium w-full hover:text-lm-ink transition-colors cursor-pointer"
+            >
+              Clear All Filters
+            </button>
+          </div>
+        </aside>
+
+        {/* Main Content */}
+        <div className="flex-1">
+          {/* Sort Bar (Structural depth applied) */}
+          <div className="bg-lm-surface rounded-[10px] px-4 py-3 flex items-center justify-between mb-6">
+            <span className="font-body text-[14px] text-lm-muted">
+              <span className="text-lm-ink font-semibold">{filtered.length}</span> products found
+            </span>
+
+            <div className="flex items-center gap-3">
+              {/* Mobile filter button */}
+              <button
+                onClick={() => setShowFilters(true)}
+                className="lg:hidden flex items-center gap-1.5 text-[13px] font-medium text-lm-ink border border-lm-border bg-white rounded-[8px] px-3 py-2"
+              >
+                <SlidersHorizontal size={14} />
+                Filter
+              </button>
+
+              {/* View toggle */}
+              <div className="hidden sm:flex items-center gap-1">
+                <button
+                  onClick={() => setViewMode('grid')}
+                  className={`p-1.5 rounded-[6px] transition-colors ${viewMode === 'grid' ? 'bg-lm-ink text-lm-white' : 'text-lm-muted hover:bg-white'}`}
+                >
+                  <LayoutGrid size={16} />
+                </button>
+                <button
+                  onClick={() => setViewMode('list')}
+                  className={`p-1.5 rounded-[6px] transition-colors ${viewMode === 'list' ? 'bg-lm-ink text-lm-white' : 'text-lm-muted hover:bg-white'}`}
+                >
+                  <LayoutList size={16} />
+                </button>
+              </div>
+
+              {/* Sort */}
+              <select
+                value={sortBy}
+                onChange={e => setSortBy(e.target.value)}
+                className="border border-lm-border rounded-[8px] px-3 py-2 font-body text-[13px] font-medium text-lm-ink bg-white outline-none cursor-pointer hover:border-lm-ink transition-colors"
+              >
+                {sortOptions.map(opt => (
+                  <option key={opt} value={opt}>{opt}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {/* Product Grid */}
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            animate="visible"
+            className={
+              viewMode === 'grid'
+                ? 'grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4'
+                : 'flex flex-col gap-3'
+            }
+          >
+            {filtered.map(product => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                variant={viewMode === 'list' ? 'horizontal' : 'grid'}
+              />
+            ))}
+          </motion.div>
+
+          {filtered.length === 0 && (
+            <div className="text-center py-20">
+              <p className="font-display font-semibold text-[18px] text-lm-ink mb-2">No products found</p>
+              <p className="text-[14px] text-lm-muted">Try adjusting your filters</p>
+            </div>
           )}
         </div>
       </div>
 
-      {/* ── MOBILE SIDEBAR OVERLAY ─────────────────── */}
-      {mobileSidebar && (
-        <div className="fixed inset-0 z-[1200]">
-          <button
-            className="absolute inset-0 w-full h-full"
-            style={{ background: 'rgba(13,13,26,.45)', backdropFilter: 'blur(2px)' }}
-            onClick={() => setMobileSidebar(false)}
-            aria-label="Close"
-          />
-          <div
-            className="absolute right-0 top-0 h-full w-[300px] overflow-y-auto z-10 p-5"
-            style={{ background: 'var(--c-white)' }}
-          >
-            <FilterSidebar
-              filters={filters}
-              onChange={setFilters}
-              onReset={clear}
-            />
+      {/* Mobile Filter Sheet */}
+      {showFilters && (
+        <div className="fixed inset-0 z-[200] lg:hidden">
+          <div className="absolute inset-0 bg-black/40" onClick={() => setShowFilters(false)} />
+          <div className="absolute bottom-0 left-0 right-0 bg-white rounded-t-[20px] p-6 z-10 max-h-[80vh] overflow-y-auto">
+            <div className="flex justify-between items-center mb-6">
+              <h3 className="font-display font-bold text-[18px]">Filters</h3>
+              <button onClick={() => setShowFilters(false)}><X size={20} /></button>
+            </div>
+            {/* Same filter content as sidebar */}
+            <h4 className="text-[12px] font-black uppercase tracking-[0.1em] text-lm-muted mb-3">Brand</h4>
+            <div className="flex flex-wrap gap-2 mb-4">
+              {brands.map(brand => (
+                <button
+                  key={brand}
+                  onClick={() => toggleBrand(brand)}
+                  className={`px-3 py-1.5 rounded-full text-[12px] font-medium border transition-all ${
+                    selectedBrands.includes(brand)
+                      ? 'bg-lm-ink text-lm-white border-lm-ink'
+                      : 'border-lm-border text-lm-muted'
+                  }`}
+                >
+                  {brand}
+                </button>
+              ))}
+            </div>
+            <button
+              onClick={() => setShowFilters(false)}
+              className="w-full bg-lm-ink text-lm-white rounded-btn py-3 font-bold text-[14px] mt-4"
+            >
+              Apply Filters
+            </button>
           </div>
         </div>
       )}
@@ -183,8 +297,22 @@ function ShopPageContent() {
 
 export default function ShopPage() {
   return (
-    <Suspense fallback={<div className="lm-container py-8">Loading catalog...</div>}>
-      <ShopPageContent />
+    <Suspense fallback={
+      <div className="max-w-content mx-auto px-6 py-20 flex gap-6">
+        <div className="w-[240px] hidden lg:block">
+          <Skeleton className="h-[400px]" />
+        </div>
+        <div className="flex-1">
+          <Skeleton className="h-12 w-full mb-6" />
+          <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            {[...Array(8)].map((_, i) => (
+              <ProductCardSkeleton key={i} />
+            ))}
+          </div>
+        </div>
+      </div>
+    }>
+      <ShopContent />
     </Suspense>
   )
 }

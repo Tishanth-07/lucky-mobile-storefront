@@ -1,594 +1,352 @@
 'use client'
-import { useState, useRef }       from 'react'
-import Link                        from 'next/link'
-import { usePathname, useSearchParams } from 'next/navigation'
-import {
-  Smartphone, Apple, Monitor, Headphones,
-  Watch, Tablet, Package, ChevronDown, Zap,
-} from 'lucide-react'
+import { useState } from 'react'
+import Link from 'next/link'
+import { motion, AnimatePresence } from 'framer-motion'
+import { X, ChevronRight } from 'lucide-react'
+import { drawerSlideLeft, overlayFade } from '@/lib/animations'
 
-/*
-  ─────────────────────────────────────────────────────────
-  COLOR TOKENS — 100% from globals.css :root
-    --c-midnight   #0D0D1A   → active text, dropdown shadow
-    --c-saffron    #E8931A   → active border, badge, icons
-    --c-saffron-bg #FFF4E0   → dropdown item hover bg
-    --c-saffron-bd #F5C978   → dropdown item hover border
-    --c-white      #FFFFFF   → nav bg, dropdown bg
-    --c-bg         #F7F7F9   → dropdown section bg
-    --c-text       #0D0D1A   → primary text
-    --c-text-2     #4A4A5A   → secondary text, idle nav links
-    --c-text-3     #9090A0   → tertiary, category count
-    --c-border     #E8E8EE   → bottom border, dropdown border
-  ─────────────────────────────────────────────────────────
-*/
-
-/* ── Nav item definitions with dropdown data ───────────── */
-interface SubItem { label: string; href: string; tag?: 'new' | 'sale' }
-interface NavItem {
-  label:    string
-  href:     string
-  icon:     React.ElementType
-  dropdown?: {
-    sections: { heading: string; items: SubItem[] }[]
-  }
+interface SubMenu {
+  col1Heading: string
+  col1Links: { label: string; href: string }[]
+  col2Heading: string
+  col2Links: { label: string; href: string }[]
+  banner: { color: string; label: string; headline: string; sub: string; href: string }
 }
 
-const NAV: NavItem[] = [
+interface Category {
+  name: string
+  subMenu: SubMenu
+}
+
+const categories: Category[] = [
   {
-    label: 'Smartphones',
-    href:  '/shop',
-    icon:  Smartphone,
-    dropdown: {
-      sections: [
-        {
-          heading: 'By Brand',
-          items: [
-            { label: 'Apple iPhone',     href: '/shop?brand=Apple'   },
-            { label: 'Samsung Galaxy',   href: '/shop?brand=Samsung' },
-            { label: 'Xiaomi',           href: '/shop?brand=Xiaomi'  },
-            { label: 'Oppo',             href: '/shop?brand=Oppo'    },
-            { label: 'OnePlus',          href: '/shop?brand=OnePlus' },
-            { label: 'Realme',           href: '/shop?brand=Realme'  },
-          ],
-        },
-        {
-          heading: 'By Price',
-          items: [
-            { label: 'Under Rs. 50,000',  href: '/shop?max=50000'   },
-            { label: 'Rs. 50K – 100K',    href: '/shop?min=50000&max=100000' },
-            { label: 'Rs. 100K – 200K',   href: '/shop?min=100000&max=200000' },
-            { label: 'Above Rs. 200,000', href: '/shop?min=200000'  },
-          ],
-        },
-        {
-          heading: 'Featured',
-          items: [
-            { label: 'New Arrivals',      href: '/shop?sort=new',    tag: 'new' },
-            { label: 'Best Sellers',      href: '/shop?sort=popular'             },
-            { label: 'On Sale',           href: '/shop?sale=true',   tag: 'sale' },
-          ],
-        },
+    name: 'Smartphones',
+    subMenu: {
+      col1Heading: 'By Brand',
+      col1Links: [
+        { label: 'Apple iPhone', href: '/shop?brand=apple' },
+        { label: 'Samsung Galaxy', href: '/shop?brand=samsung' },
+        { label: 'Xiaomi / Redmi', href: '/shop?brand=xiaomi' },
+        { label: 'OPPO', href: '/shop?brand=oppo' },
+        { label: 'Vivo', href: '/shop?brand=vivo' },
+        { label: 'Infinix', href: '/shop?brand=infinix' },
+        { label: 'Meizu', href: '/shop?brand=meizu' },
+        { label: 'Honor', href: '/shop?brand=honor' },
       ],
+      col2Heading: 'By Type',
+      col2Links: [
+        { label: '5G Phones', href: '/shop?5g=true' },
+        { label: 'Gaming Phones', href: '/shop?type=gaming' },
+        { label: 'Flagship Premium', href: '/shop?type=flagship' },
+        { label: 'Budget Phones', href: '/shop?maxPrice=50000' },
+        { label: 'Dual SIM', href: '/shop?type=dualsim' },
+      ],
+      banner: { color: '#1d1d1f', label: 'Just Arrived', headline: 'iPhone 17 Series', sub: 'All variants available', href: '/shop?brand=apple' },
     },
   },
   {
-    label: 'Apple',
-    href:  '/shop?brand=Apple',
-    icon:  Apple,
-    dropdown: {
-      sections: [
-        {
-          heading: 'iPhone',
-          items: [
-            { label: 'iPhone 15 Pro Max', href: '/shop?brand=Apple&model=15promax', tag: 'new' },
-            { label: 'iPhone 15 Pro',     href: '/shop?brand=Apple&model=15pro'               },
-            { label: 'iPhone 15',         href: '/shop?brand=Apple&model=15'                  },
-            { label: 'iPhone 14 Series',  href: '/shop?brand=Apple&model=14'                  },
-          ],
-        },
-        {
-          heading: 'iPad & Mac',
-          items: [
-            { label: 'iPad Pro M4',   href: '/shop?brand=Apple&category=tablets', tag: 'new' },
-            { label: 'iPad Air',      href: '/shop?brand=Apple&model=ipadair'                 },
-            { label: 'MacBook Air',   href: '/shop?brand=Apple&model=macbookair'              },
-            { label: 'MacBook Pro',   href: '/shop?brand=Apple&model=macbookpro'              },
-          ],
-        },
-        {
-          heading: 'Audio & Watch',
-          items: [
-            { label: 'AirPods Pro 2', href: '/shop?brand=Apple&model=airpodspro', tag: 'new' },
-            { label: 'AirPods Max',   href: '/shop?brand=Apple&model=airpodsmax'              },
-            { label: 'Apple Watch S9',href: '/shop?brand=Apple&category=wearables'            },
-          ],
-        },
+    name: 'By Budget',
+    subMenu: {
+      col1Heading: 'Price Range',
+      col1Links: [
+        { label: 'Under Rs. 30,000', href: '/shop?maxPrice=30000' },
+        { label: 'Rs. 30k – 50k', href: '/shop?minPrice=30000&maxPrice=50000' },
+        { label: 'Rs. 50k – 100k', href: '/shop?minPrice=50000&maxPrice=100000' },
+        { label: 'Rs. 100k – 200k', href: '/shop?minPrice=100000&maxPrice=200000' },
+        { label: 'Above Rs. 200k', href: '/shop?minPrice=200000' },
       ],
+      col2Heading: 'Top Picks',
+      col2Links: [
+        { label: 'Best Seller This Month', href: '/shop?sort=popular' },
+        { label: 'Highest Rated', href: '/shop?sort=rating' },
+        { label: 'Best Camera Phone', href: '/shop?feature=camera' },
+        { label: 'Best Battery Life', href: '/shop?feature=battery' },
+      ],
+      banner: { color: '#2e7d32', label: 'Budget Picks', headline: 'Quality phones', sub: 'Starting Rs. 25,000', href: '/shop?maxPrice=50000' },
     },
   },
   {
-    label: 'Samsung',
-    href:  '/shop?brand=Samsung',
-    icon:  Monitor,
-    dropdown: {
-      sections: [
-        {
-          heading: 'Galaxy S Series',
-          items: [
-            { label: 'Galaxy S24 Ultra', href: '/shop?brand=Samsung&model=s24ultra', tag: 'new' },
-            { label: 'Galaxy S24+',      href: '/shop?brand=Samsung&model=s24plus'               },
-            { label: 'Galaxy S24',       href: '/shop?brand=Samsung&model=s24'                   },
-            { label: 'Galaxy S23 Series',href: '/shop?brand=Samsung&model=s23'                   },
-          ],
-        },
-        {
-          heading: 'Galaxy A & Z',
-          items: [
-            { label: 'Galaxy A55 5G',    href: '/shop?brand=Samsung&model=a55',  tag: 'new' },
-            { label: 'Galaxy A35 5G',    href: '/shop?brand=Samsung&model=a35'               },
-            { label: 'Galaxy Z Fold 5',  href: '/shop?brand=Samsung&model=zfold'             },
-            { label: 'Galaxy Z Flip 5',  href: '/shop?brand=Samsung&model=zflip'             },
-          ],
-        },
-        {
-          heading: 'Tablets & More',
-          items: [
-            { label: 'Galaxy Tab S9',    href: '/shop?brand=Samsung&category=tablets' },
-            { label: 'Galaxy Buds',      href: '/shop?brand=Samsung&category=audio'   },
-            { label: 'Galaxy Watch',     href: '/shop?brand=Samsung&category=wearables' },
-          ],
-        },
+    name: 'Apple',
+    subMenu: {
+      col1Heading: 'iPhone',
+      col1Links: [
+        { label: 'iPhone 17 Pro Max', href: '/product/1' },
+        { label: 'iPhone 17 Pro', href: '/product/2' },
+        { label: 'iPhone 17', href: '/product/3' },
+        { label: 'iPhone 17 Air', href: '/product/11' },
+        { label: 'iPhone 16 Series', href: '/shop?brand=apple&series=16' },
+        { label: 'iPhone 15 Series', href: '/shop?brand=apple&series=15' },
       ],
+      col2Heading: 'Other Apple',
+      col2Links: [
+        { label: 'AirPods 4', href: '/shop?category=audio&brand=apple' },
+        { label: 'AirPods Pro', href: '/product/9' },
+        { label: 'Apple Watch', href: '/shop?category=wearables&brand=apple' },
+        { label: 'iPad', href: '/shop?category=tablets&brand=apple' },
+        { label: 'Accessories', href: '/shop?category=accessories&brand=apple' },
+      ],
+      banner: { color: '#1d1d1f', label: 'New Arrival', headline: 'iPhone 17 Pro Max', sub: 'From Rs. 382,000', href: '/product/1' },
     },
   },
   {
-    label: 'Wearables',
-    href:  '/shop?category=wearables',
-    icon:  Watch,
-    dropdown: {
-      sections: [
-        {
-          heading: 'Smart Watches',
-          items: [
-            { label: 'Apple Watch Series 9', href: '/shop?category=wearables&brand=Apple' },
-            { label: 'Samsung Galaxy Watch',  href: '/shop?category=wearables&brand=Samsung' },
-            { label: 'Xiaomi Smart Band',     href: '/shop?category=wearables&brand=Xiaomi'  },
-            { label: 'Fitbit Trackers',       href: '/shop?category=wearables'               },
-          ],
-        },
-        {
-          heading: 'Shop by Price',
-          items: [
-            { label: 'Under Rs. 20,000',     href: '/shop?category=wearables&max=20000'  },
-            { label: 'Rs. 20K – 60K',         href: '/shop?category=wearables&min=20000&max=60000' },
-            { label: 'Above Rs. 60,000',      href: '/shop?category=wearables&min=60000' },
-          ],
-        },
+    name: 'Samsung',
+    subMenu: {
+      col1Heading: 'Galaxy S Series',
+      col1Links: [
+        { label: 'Galaxy S26 Ultra', href: '/product/4' },
+        { label: 'Galaxy S25 Ultra', href: '/product/5' },
+        { label: 'Galaxy S25+', href: '/shop?brand=samsung&series=s25plus' },
+        { label: 'Galaxy S25', href: '/shop?brand=samsung&series=s25' },
       ],
+      col2Heading: 'Other Samsung',
+      col2Links: [
+        { label: 'Galaxy A Series', href: '/shop?brand=samsung&series=a' },
+        { label: 'Galaxy M Series', href: '/shop?brand=samsung&series=m' },
+        { label: 'Galaxy Z Fold', href: '/shop?brand=samsung&type=fold' },
+        { label: 'Galaxy Z Flip', href: '/shop?brand=samsung&type=flip' },
+        { label: 'Smart Watches', href: '/product/10' },
+      ],
+      banner: { color: '#1428A0', label: 'Hot Now', headline: 'Galaxy S26 Ultra', sub: 'From Rs. 322,000', href: '/product/4' },
     },
   },
   {
-    label: 'Audio',
-    href:  '/shop?category=audio',
-    icon:  Headphones,
-    dropdown: {
-      sections: [
-        {
-          heading: 'Earbuds & AirPods',
-          items: [
-            { label: 'AirPods Pro 2nd Gen', href: '/shop?category=audio&brand=Apple',   tag: 'new' },
-            { label: 'AirPods Max',          href: '/shop?category=audio&model=airpodsmax'           },
-            { label: 'Samsung Galaxy Buds',  href: '/shop?category=audio&brand=Samsung'              },
-            { label: 'Sony WF Series',       href: '/shop?category=audio&brand=Sony'                 },
-          ],
-        },
-        {
-          heading: 'Headphones',
-          items: [
-            { label: 'Sony WH-1000XM5',      href: '/shop?category=audio&model=wh1000xm5' },
-            { label: 'JBL Headphones',        href: '/shop?category=audio&brand=JBL'       },
-            { label: 'Bose QuietComfort',     href: '/shop?category=audio&brand=Bose'      },
-          ],
-        },
+    name: 'Xiaomi / Redmi',
+    subMenu: {
+      col1Heading: 'Premium',
+      col1Links: [
+        { label: 'Xiaomi 15 Pro', href: '/product/12' },
+        { label: 'Xiaomi 15 Ultra', href: '/shop?brand=xiaomi&series=15ultra' },
       ],
+      col2Heading: 'Redmi Series',
+      col2Links: [
+        { label: 'Redmi Note 14 Pro', href: '/product/8' },
+        { label: 'Redmi A5', href: '/product/13' },
+        { label: 'Redmi Note Series', href: '/shop?brand=xiaomi&series=note' },
+      ],
+      banner: { color: '#FF6900', label: 'Value King', headline: 'Redmi Note 14 Pro', sub: '200MP camera from Rs. 65,000', href: '/product/8' },
     },
   },
   {
-    label: 'Tablets',
-    href:  '/shop?category=tablets',
-    icon:  Tablet,
-    dropdown: {
-      sections: [
-        {
-          heading: 'iPad',
-          items: [
-            { label: 'iPad Pro M4',   href: '/shop?category=tablets&brand=Apple&model=ipadpro', tag: 'new' },
-            { label: 'iPad Air M2',   href: '/shop?category=tablets&brand=Apple&model=ipadair'             },
-            { label: 'iPad 10th Gen', href: '/shop?category=tablets&brand=Apple&model=ipad10'              },
-          ],
-        },
-        {
-          heading: 'Android Tablets',
-          items: [
-            { label: 'Samsung Galaxy Tab S9', href: '/shop?category=tablets&brand=Samsung' },
-            { label: 'Xiaomi Pad 6',           href: '/shop?category=tablets&brand=Xiaomi'  },
-          ],
-        },
+    name: 'Accessories',
+    subMenu: {
+      col1Heading: 'Audio',
+      col1Links: [
+        { label: 'TWS Earbuds', href: '/shop?category=audio&type=tws' },
+        { label: 'Bluetooth Speakers', href: '/shop?category=audio&type=speakers' },
+        { label: 'Wired Earphones', href: '/shop?category=audio&type=wired' },
+        { label: 'Headphones', href: '/shop?category=audio&type=headphones' },
       ],
+      col2Heading: 'Other',
+      col2Links: [
+        { label: 'Phone Cases', href: '/shop?category=accessories&type=cases' },
+        { label: 'Screen Protectors', href: '/shop?category=accessories&type=screen' },
+        { label: 'Chargers', href: '/shop?category=accessories&type=chargers' },
+        { label: 'Power Banks', href: '/shop?category=accessories&type=powerbank' },
+        { label: 'Cables', href: '/shop?category=accessories&type=cables' },
+      ],
+      banner: { color: '#E85D04', label: 'Deals', headline: 'Accessories Sale', sub: 'Up to 33% off', href: '/shop?category=accessories' },
     },
   },
   {
-    label: 'Accessories',
-    href:  '/shop?category=accessories',
-    icon:  Package,
-    dropdown: {
-      sections: [
-        {
-          heading: 'Protection',
-          items: [
-            { label: 'Phone Cases',        href: '/shop?category=accessories&sub=cases'   },
-            { label: 'Screen Protectors',  href: '/shop?category=accessories&sub=screen'  },
-            { label: 'Waterproof Cases',   href: '/shop?category=accessories&sub=waterproof' },
-          ],
-        },
-        {
-          heading: 'Charging',
-          items: [
-            { label: 'MagSafe Chargers',   href: '/shop?category=accessories&sub=magsafe' },
-            { label: 'Power Banks',        href: '/shop?category=accessories&sub=powerbank' },
-            { label: 'Wireless Chargers',  href: '/shop?category=accessories&sub=wireless' },
-            { label: 'Cables & Adapters',  href: '/shop?category=accessories&sub=cables'   },
-          ],
-        },
+    name: 'Speakers & Audio',
+    subMenu: {
+      col1Heading: 'Speakers',
+      col1Links: [
+        { label: 'JBL Speakers', href: '/shop?brand=jbl' },
+        { label: 'Sony Speakers', href: '/shop?brand=sony&category=audio' },
+        { label: 'Portable Speakers', href: '/shop?category=audio&type=portable' },
       ],
+      col2Heading: 'Earbuds & Headphones',
+      col2Links: [
+        { label: 'AirPods', href: '/shop?brand=apple&category=audio' },
+        { label: 'Samsung Buds', href: '/shop?brand=samsung&category=audio' },
+        { label: 'Gaming Earbuds', href: '/shop?category=audio&type=gaming' },
+      ],
+      banner: { color: '#1A1A2E', label: 'Top Pick', headline: 'JBL Flip 6', sub: 'IP67 waterproof', href: '/product/14' },
+    },
+  },
+  {
+    name: 'Smart Watches',
+    subMenu: {
+      col1Heading: 'By Brand',
+      col1Links: [
+        { label: 'Apple Watch', href: '/shop?category=wearables&brand=apple' },
+        { label: 'Samsung Galaxy Watch', href: '/product/10' },
+        { label: 'Xiaomi Watch', href: '/shop?category=wearables&brand=xiaomi' },
+      ],
+      col2Heading: 'By Feature',
+      col2Links: [
+        { label: 'Fitness Tracking', href: '/shop?category=wearables&feature=fitness' },
+        { label: 'ECG / Health', href: '/shop?category=wearables&feature=health' },
+        { label: 'Budget Watches', href: '/shop?category=wearables&maxPrice=30000' },
+      ],
+      banner: { color: '#3A3A3C', label: 'Featured', headline: 'Galaxy Watch 7', sub: '3nm chip, all-day battery', href: '/product/10' },
+    },
+  },
+  {
+    name: 'Deals & Offers',
+    subMenu: {
+      col1Heading: 'Active Deals',
+      col1Links: [
+        { label: 'Flash Sale', href: '/shop?deals=flash' },
+        { label: 'Clearance', href: '/shop?deals=clearance' },
+        { label: 'Bundle Offers', href: '/shop?deals=bundle' },
+      ],
+      col2Heading: 'Instalment',
+      col2Links: [
+        { label: '0% Interest Plans', href: '/shop?instalment=true' },
+        { label: 'Trade-In Deals', href: '/shop?tradein=true' },
+        { label: 'Student Discount', href: '/shop?deals=student' },
+      ],
+      banner: { color: '#C23B22', label: 'Limited', headline: 'Mega Sale', sub: 'Up to 20% off flagships', href: '/shop?deals=true' },
     },
   },
 ]
 
-/* ── Active link detection ──────────────────────────────── */
-function useIsActive(href: string): boolean {
-  const pathname     = usePathname()
-  const searchParams = useSearchParams()
-  const brand    = searchParams.get('brand')
-  const category = searchParams.get('category')
-
-  if (href === '/')       return pathname === '/'
-  if (href === '/about')  return pathname === '/about'
-  if (href === '/shop')   return pathname === '/shop' && !brand && !category
-
-  if (href.includes('brand=')) {
-    const b = new URL(href, 'http://x').searchParams.get('brand')
-    return pathname === '/shop' && brand === b
-  }
-  if (href.includes('category=')) {
-    const c = new URL(href, 'http://x').searchParams.get('category')
-    return pathname === '/shop' && category === c
-  }
-  return false
+interface CategoryNavProps {
+  isOpen: boolean
+  onClose: () => void
 }
 
-/* ── Tag badge ──────────────────────────────────────────── */
-function Tag({ type }: { type: 'new' | 'sale' }) {
-  return (
-    <span style={{
-      display:        'inline-block',
-      fontFamily:     'Sora, sans-serif',
-      fontSize:        8,
-      fontWeight:      700,
-      textTransform:  'uppercase',
-      letterSpacing:  '0.5px',
-      padding:        '1px 5px',
-      borderRadius:    3,
-      lineHeight:      1.5,
-      background:      type === 'new' ? '#0D0D1A' : '#E02020',
-      color:           '#FFFFFF',
-      marginLeft:      4,
-      verticalAlign:  'middle',
-    }}>
-      {type}
-    </span>
-  )
-}
-
-/* ── Single nav item with optional dropdown ─────────────── */
-function NavItem({ item }: { item: NavItem }) {
-  const [open, setOpen] = useState(false)
-  const ref             = useRef<HTMLDivElement>(null)
-  const active          = useIsActive(item.href)
-  const Icon            = item.icon
-  const hasDropdown     = !!item.dropdown
+export default function CategoryNav({ isOpen, onClose }: CategoryNavProps) {
+  const [activeIdx, setActiveIdx] = useState(0)
+  const active = categories[activeIdx]
 
   return (
-    <div
-      ref={ref}
-      style={{ position: 'relative', height: '100%', display: 'flex', alignItems: 'center' }}
-      onMouseEnter={() => hasDropdown && setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-    >
-      {/* Top-level link */}
-      <Link
-        href={item.href}
-        style={{
-          display:       'flex',
-          alignItems:    'center',
-          gap:            5,
-          height:        '100%',
-          padding:       '0 2px',
-          fontFamily:    'DM Sans, sans-serif',
-          fontSize:       13,
-          fontWeight:     active ? 600 : 500,
-          color:          active ? '#0D0D1A' : '#4A4A5A',
-          textDecoration: 'none',
-          whiteSpace:    'nowrap',
-          borderBottom:  `2px solid ${active ? '#E8931A' : 'transparent'}`,
-          position:      'relative',
-          top:            1,          // sits on the nav bottom border
-          transition:    'color 0.14s, border-color 0.14s',
-        }}
-        onMouseEnter={e => {
-          if (!active) (e.currentTarget as HTMLElement).style.color = '#0D0D1A'
-        }}
-        onMouseLeave={e => {
-          if (!active) (e.currentTarget as HTMLElement).style.color = '#4A4A5A'
-        }}
-      >
-        <Icon size={13} style={{
-          color:       active ? '#E8931A' : 'currentColor',
-          flexShrink:  0,
-          transition: 'color 0.14s',
-        }} />
-        {item.label}
-        {hasDropdown && (
-          <ChevronDown
-            size={11}
-            style={{
-              color:     '#9090A0',
-              transform: open ? 'rotate(180deg)' : 'rotate(0)',
-              transition:'transform 0.18s',
-              marginLeft: 1,
-            }}
+    <AnimatePresence>
+      {isOpen && (
+        <div className="fixed inset-0 z-[200]">
+          {/* Overlay */}
+          <motion.div
+            variants={overlayFade}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            className="absolute inset-0 bg-black/45"
+            onClick={onClose}
           />
-        )}
-      </Link>
 
-      {/* ── DROPDOWN ─────────────────────────────────── */}
-      {hasDropdown && open && (
-        <div
-          style={{
-            position:   'absolute',
-            top:        '100%',
-            left:       '50%',
-            transform:  'translateX(-50%)',
-            zIndex:      500,
-            marginTop:   6,
-            /* --c-white */
-            background: '#FFFFFF',
-            border:     '1px solid #E8E8EE',
-            borderRadius: 14,
-            padding:    '20px 24px',
-            boxShadow:  '0 8px 32px rgba(13,13,26,0.12), 0 2px 8px rgba(13,13,26,0.06)',
-            display:    'flex',
-            gap:         28,
-            minWidth:    460,
-          }}
-        >
-          {item.dropdown!.sections.map((section, si) => (
-            <div key={si} style={{ minWidth: 130, flex: 1 }}>
-              {/* Section heading */}
-              <p style={{
-                fontFamily:    'Sora, sans-serif',
-                fontSize:       9,
-                fontWeight:     700,
-                textTransform: 'uppercase',
-                letterSpacing: '1.8px',
-                /* --c-text-3 */
-                color:          '#9090A0',
-                marginBottom:   10,
-                paddingBottom:  6,
-                borderBottom:  '1px solid #E8E8EE',
-              }}>
-                {section.heading}
-              </p>
+          {/* Panel */}
+          <motion.div
+            variants={drawerSlideLeft}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            className="fixed top-0 left-0 h-screen w-[min(720px,95vw)] bg-white z-[201] flex shadow-drawer"
+          >
+            {/* Left Column — Category List */}
+            <div className="w-[220px] bg-lm-surface border-r border-lm-border flex-shrink-0 flex flex-col">
+              <div className="px-5 py-4 border-b border-lm-border flex justify-between items-center">
+                <span className="font-display font-bold text-[14px] text-lm-ink">Browse All</span>
+                <button
+                  onClick={onClose}
+                  className="text-lm-muted hover:text-lm-ink transition-colors"
+                >
+                  <X size={16} />
+                </button>
+              </div>
 
-              {/* Items */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                {section.items.map(sub => (
-                  <Link
-                    key={sub.href}
-                    href={sub.href}
-                    onClick={() => setOpen(false)}
-                    style={{
-                      display:        'flex',
-                      alignItems:     'center',
-                      padding:        '6px 8px',
-                      borderRadius:    7,
-                      fontFamily:     'DM Sans, sans-serif',
-                      fontSize:        13,
-                      fontWeight:      500,
-                      /* --c-text */
-                      color:          '#0D0D1A',
-                      textDecoration: 'none',
-                      whiteSpace:     'nowrap',
-                    }}
-                    onMouseEnter={e => {
-                      const el = e.currentTarget as HTMLElement
-                      /* --c-saffron-bg on hover */
-                      el.style.background = '#FFF4E0'
-                      el.style.color      = '#0D0D1A'
-                    }}
-                    onMouseLeave={e => {
-                      const el = e.currentTarget as HTMLElement
-                      el.style.background = 'transparent'
-                      el.style.color      = '#0D0D1A'
-                    }}
+              <nav className="flex-1 overflow-y-auto py-2">
+                {categories.map((cat, i) => (
+                  <button
+                    key={cat.name}
+                    onMouseEnter={() => setActiveIdx(i)}
+                    onClick={() => setActiveIdx(i)}
+                    className={`w-full py-[11px] px-5 cursor-pointer flex justify-between items-center border-l-[3px] transition-all duration-150 ${
+                      i === activeIdx
+                        ? 'border-lm-accent bg-white text-lm-ink'
+                        : 'border-transparent text-lm-muted hover:text-lm-ink'
+                    }`}
                   >
-                    {sub.label}
-                    {sub.tag && <Tag type={sub.tag} />}
-                  </Link>
+                    <span className="font-body text-[14px] font-medium">{cat.name}</span>
+                    <ChevronRight size={14} className="opacity-50" />
+                  </button>
                 ))}
+              </nav>
+
+              <div className="border-t border-lm-border pt-3 px-5 pb-4">
+                <Link
+                  href="/shop"
+                  onClick={onClose}
+                  className="text-lm-muted text-[13px] font-semibold hover:underline"
+                >
+                  View all products →
+                </Link>
               </div>
             </div>
-          ))}
+
+            {/* Right Panel — Sub-menu Content */}
+            <div className="flex-1 p-7 overflow-y-auto">
+              <h3 className="font-display font-bold text-[22px] text-lm-ink tracking-[-0.5px] pb-3 border-b border-lm-border mb-5">
+                {active.name}
+              </h3>
+
+              <div className="grid grid-cols-2 gap-6">
+                {/* Column 1 */}
+                <div>
+                  <h4 className="text-[11px] font-black tracking-[0.1em] uppercase text-lm-muted mb-3">
+                    {active.subMenu.col1Heading}
+                  </h4>
+                  <div className="flex flex-col gap-2">
+                    {active.subMenu.col1Links.map(link => (
+                      <Link
+                        key={link.label}
+                        href={link.href}
+                        onClick={onClose}
+                        className="text-[14px] font-medium text-lm-ink hover:text-lm-ink transition-colors duration-150"
+                      >
+                        {link.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Column 2 */}
+                <div>
+                  <h4 className="text-[11px] font-black tracking-[0.1em] uppercase text-lm-muted mb-3">
+                    {active.subMenu.col2Heading}
+                  </h4>
+                  <div className="flex flex-col gap-2">
+                    {active.subMenu.col2Links.map(link => (
+                      <Link
+                        key={link.label}
+                        href={link.href}
+                        onClick={onClose}
+                        className="text-[14px] font-medium text-lm-ink hover:text-lm-ink transition-colors duration-150"
+                      >
+                        {link.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Promo Banner */}
+              <div
+                className="rounded-[12px] p-5 text-white mt-8"
+                style={{ background: active.subMenu.banner.color }}
+              >
+                <span className="text-[11px] font-black uppercase tracking-[0.1em] text-white/60 block mb-1">
+                  {active.subMenu.banner.label}
+                </span>
+                <h4 className="font-display font-bold text-[20px] tracking-[-0.5px] mb-1">
+                  {active.subMenu.banner.headline}
+                </h4>
+                <p className="text-[13px] text-white/70 mb-3">
+                  {active.subMenu.banner.sub}
+                </p>
+                <Link
+                  href={active.subMenu.banner.href}
+                  onClick={onClose}
+                  className="text-white font-bold text-[13px] border-b border-white/40 pb-0.5 inline-block hover:border-white transition-colors"
+                >
+                  Shop Now →
+                </Link>
+              </div>
+            </div>
+          </motion.div>
         </div>
       )}
-    </div>
+    </AnimatePresence>
   )
 }
-
-/* ═══════════════════════════════════════════════════════════
-   MAIN EXPORT
-═══════════════════════════════════════════════════════════ */
-import { Suspense } from 'react'
-
-function CategoryNavContent() {
-  return (
-    <>
-      {/* ── DESKTOP NAV (md and up) ── */}
-      <nav
-        style={{
-          position:   'sticky',
-          top:         64,          // sits below Navbar (64px height on mobile, 72px on desktop)
-          zIndex:      998,
-          /* --c-white */
-          background: '#FFFFFF',
-          borderBottom:'1px solid #E8E8EE',
-        }}
-        className="hidden md:block"
-      >
-        <div
-          className="lm-container"
-          style={{ height: 46, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
-        >
-          {/* ── Nav links ── */}
-          <div style={{
-            display:    'flex',
-            alignItems: 'center',
-            height:     '100%',
-            gap:         4,
-            overflowX: 'auto',
-            flex:        1,
-          }}
-            className="scrollbar-hide"
-          >
-            {NAV.map(item => (
-              <NavItem key={item.label} item={item} />
-            ))}
-          </div>
-
-          {/* ── Flash Sale pill ── */}
-          <Link
-            href="/shop?sale=true"
-            style={{
-              display:        'inline-flex',
-              alignItems:     'center',
-              gap:             5,
-              flexShrink:      0,
-              marginLeft:      16,
-              /* --c-saffron */
-              background:     '#E8931A',
-              color:          '#FFFFFF',
-              fontFamily:     'Sora, sans-serif',
-              fontSize:        10,
-              fontWeight:      700,
-              textTransform:  'uppercase',
-              letterSpacing:  '0.8px',
-              padding:        '5px 14px',
-              borderRadius:    99,
-              textDecoration: 'none',
-              whiteSpace:     'nowrap',
-            }}
-            onMouseEnter={e => {
-              /* --c-saffron-d on hover */
-              (e.currentTarget as HTMLElement).style.background = '#C97A0F'
-            }}
-            onMouseLeave={e => {
-              (e.currentTarget as HTMLElement).style.background = '#E8931A'
-            }}
-          >
-            <Zap size={10} style={{ flexShrink: 0 }} />
-            Flash Sale
-          </Link>
-        </div>
-      </nav>
-
-      {/* ── MOBILE CATEGORY SCROLL (below md) ── */}
-      <nav
-        style={{
-          position:   'sticky',
-          top:         64,
-          zIndex:      998,
-          background: '#FFFFFF',
-          borderBottom: '1px solid #E8E8EE',
-        }}
-        className="md:hidden"
-      >
-        <div style={{ display: 'flex', overflowX: 'auto', gap: '0', padding: '0 16px', scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-          <style>{`
-            nav::-webkit-scrollbar { display: none; }
-          `}</style>
-          {NAV.map((item, idx) => {
-            const Icon = item.icon
-            const isActive = useIsActive(item.href)
-            return (
-              <Link
-                key={item.label}
-                href={item.href}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  padding: '12px 14px',
-                  flexShrink: 0,
-                  whiteSpace: 'nowrap',
-                  fontFamily: 'var(--font-poppins), sans-serif',
-                  fontSize: '13px',
-                  fontWeight: isActive ? 600 : 500,
-                  color: isActive ? '#0D0D1A' : '#4A4A5A',
-                  textDecoration: 'none',
-                  borderBottom: isActive ? '2px solid #E8931A' : '2px solid transparent',
-                  transition: 'color 0.14s, border-color 0.14s',
-                }}
-              >
-                <Icon size={14} style={{ color: isActive ? '#E8931A' : 'currentColor', flexShrink: 0 }} />
-                {item.label}
-              </Link>
-            )
-          })}
-          {/* Flash Sale pill for mobile */}
-          <Link
-            href="/shop?sale=true"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '4px',
-              flexShrink: 0,
-              padding: '12px 14px',
-              background: '#E8931A',
-              color: '#FFFFFF',
-              fontFamily: 'var(--font-poppins), sans-serif',
-              fontSize: '12px',
-              fontWeight: 700,
-              borderRadius: '8px',
-              textDecoration: 'none',
-              whiteSpace: 'nowrap',
-              marginLeft: '8px',
-            }}
-          >
-            <Zap size={12} style={{ flexShrink: 0 }} />
-            Sale
-          </Link>
-        </div>
-      </nav>
-    </>
-  )
-}
-
-export default function CategoryNav() {
-  return (
-    <Suspense fallback={<div style={{ height: 46 }}>Loading...</div>}>
-      <CategoryNavContent />
-    </Suspense>
-  )
-}
-

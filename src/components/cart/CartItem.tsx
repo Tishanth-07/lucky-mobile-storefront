@@ -16,7 +16,11 @@ export default function CartItem({ item }: Props) {
 
   const handleRemove = () => {
     removeFromCart(item.id)
-    showToast(`${item.name} removed from cart`, 'info')
+    showToast({
+      title: 'Removed from cart',
+      sub: item.name,
+      type: 'info'
+    })
   }
 
   // Create sub-variants string

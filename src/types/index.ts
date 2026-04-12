@@ -1,8 +1,26 @@
-export interface ProductVariants {
-  storage?: string[]
-  ram?: string[]
-  colors?: string[]
-  size?: string[]
+export interface ProductVariantRegion {
+  region: 'Local' | 'JA' | 'XA' | 'HNA'
+  label: string
+  description: string
+  price: number
+  stock: number
+}
+
+export interface ProductReviewSummary {
+  camera: number
+  battery: number
+  value: number
+  build: number
+}
+
+export interface ProductColorOption {
+  name: string
+  hex: string
+}
+
+export interface ProductStorageOption {
+  gb: number | string
+  priceAdd: number
 }
 
 export interface ProductSpecs {
@@ -34,18 +52,25 @@ export interface Product {
   isFeatured: boolean
   image: string
   images: string[]
-  variants: ProductVariants
   specs: ProductSpecs
   description: string
+  regionVariants: ProductVariantRegion[]
+  soldCount: number
+  badge: 'New' | 'Hot' | 'Sale' | null
+  emiMonths: number
+  tradeInEligible: boolean
+  youtubeUnboxingId: string
+  reviewSummary: ProductReviewSummary
+  colorOptions: ProductColorOption[]
+  storageOptions: ProductStorageOption[]
 }
 
 export interface CartItem extends Product {
   qty: number
   selectedVariant: {
     storage?: string
-    ram?: string
     color?: string
-    size?: string
+    region?: string
   }
 }
 
@@ -84,4 +109,4 @@ export interface ShippingInfo {
   note?: string
 }
 
-export type PaymentMethod = 'cod' | 'bank' | 'card'
+export type PaymentMethod = 'cod' | 'bank' | 'card' | 'lankaqr' | 'whatsapp' | 'instalment'

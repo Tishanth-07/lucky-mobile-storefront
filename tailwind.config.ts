@@ -1,4 +1,3 @@
-// FILE: tailwind.config.ts
 import type { Config } from "tailwindcss";
 
 const config: Config = {
@@ -9,46 +8,39 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        display: ["'Clash Display'", "sans-serif"],
+        body: ["'Satoshi'", "sans-serif"],
+        mono: ["'DM Mono'", "monospace"],
+      },
       colors: {
-        midnight: "var(--c-midnight)",
-        saffron: {
-          DEFAULT: "var(--c-saffron)",
-          dark: "var(--c-saffron-d)",
-          bg: "var(--c-saffron-bg)",
-          bd: "var(--c-saffron-bd)",
+        lm: {
+          bg:      "#F7F5F0",
+          ink:     "#0E0E0E",
+          accent:  "#E85D04",
+          surface: "#EDECEA",
+          border:  "#E0DDD8",
+          muted:   "#787570",
+          navy:    "#111827",
+          green:   "#22C55E",
+          white:   "#FFFFFF",
         },
-        white: "var(--c-white)",
-        bg: {
-          DEFAULT: "var(--c-bg)",
-          2: "var(--c-bg-2)",
-        },
-        text: {
-          DEFAULT: "var(--c-text)",
-          2: "var(--c-text-2)",
-          3: "var(--c-text-3)",
-        },
-        border: {
-          DEFAULT: "var(--c-border)",
-          2: "var(--c-border-2)",
-        },
-        red: "var(--c-red)",
-        green: "var(--c-green)",
-        whatsapp: "var(--c-whatsapp)",
       },
       borderRadius: {
-        sm: "var(--r-sm)",
-        md: "var(--r-md)",
-        lg: "var(--r-lg)",
-        xl: "var(--r-xl)",
+        card: "14px",
+        btn: "10px",
+        pill: "9999px",
+        sm: "6px",
+        xl: "20px",
       },
       boxShadow: {
-        xs: "var(--sh-xs)",
-        sm: "var(--sh-sm)",
-        md: "var(--sh-md)",
-        accent: "var(--sh-accent)",
+        card: "0 1px 4px rgba(0,0,0,0.05)",
+        hover: "0 16px 40px rgba(0,0,0,0.09)",
+        drawer: "0 4px 40px rgba(0,0,0,0.12)",
+        dark: "0 20px 60px rgba(0,0,0,0.3)",
       },
-      fontFamily: {
-        poppins: ["var(--font-poppins)", "sans-serif"],
+      maxWidth: {
+        content: "1280px",
       },
     },
   },

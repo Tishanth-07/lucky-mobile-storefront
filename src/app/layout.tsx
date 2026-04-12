@@ -1,22 +1,7 @@
-// FILE: app/layout.tsx
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
-import { Poppins } from 'next/font/google'
 import './globals.css'
-import { CartProvider } from '@/context/CartContext'
-import { WishlistProvider } from '@/context/WishlistContext'
-import { ToastProvider } from '@/components/ui/ToastProvider'
-import AnnouncementBar from '@/components/layout/AnnouncementBar'
-import Navbar from '@/components/layout/Navbar'
-import CategoryNav from '@/components/layout/CategoryNav'
-import Footer from '@/components/layout/Footer'
-
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800', '900'],
-  variable: '--font-poppins',
-  display: 'swap',
-})
+import ClientLayout from '@/components/layout/ClientLayout'
 
 export const metadata: Metadata = {
   title: "LuckyMobile.lk – Jaffna's #1 Premium Mobile Store",
@@ -25,26 +10,19 @@ export const metadata: Metadata = {
 }
 
 export const viewport = {
-  themeColor: '#0D0D1A',
+  themeColor: '#1A1A2E',
 }
+
+import CustomCursor from '@/components/ui/CustomCursor'
+import ScrollProgress from '@/components/ui/ScrollProgress'
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${poppins.variable}`}>
-      <body className="font-poppins bg-bg text-text antialiased">
-        <CartProvider>
-          <WishlistProvider>
-            <ToastProvider>
-              <AnnouncementBar />
-              <Navbar />
-              <CategoryNav />
-              <main className="min-h-screen pb-20 md:pb-0">
-                {children}
-              </main>
-              <Footer />
-            </ToastProvider>
-          </WishlistProvider>
-        </CartProvider>
+    <html lang="en">
+      <body className="font-body bg-lm-bg text-lm-ink antialiased grain-surface">
+        <ScrollProgress />
+        <CustomCursor />
+        <ClientLayout>{children}</ClientLayout>
       </body>
     </html>
   )

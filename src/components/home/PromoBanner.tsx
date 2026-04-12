@@ -1,362 +1,68 @@
 'use client'
-
-import Image from 'next/image'
-import Link  from 'next/link'
-import { ArrowRight, CreditCard, RefreshCcw } from 'lucide-react'
-
-/* ─────────────────────────────────────────────────────
-   Image 2 exact layout:
-   Popular Products: 4 cards each with a real photo on top
-   and a text+link area below.
-   Card 1: white text area
-   Cards 2-4: dark midnight text area
-
-   Then: Discounts up to -50% product grid
-   Then: Big Sale dark banner
-──────────────────────────────────────────────────── */
-
-const popularCards = [
-  {
-    label:    'POPULAR PRODUCTS',
-    title:    'Smartphones',
-    href:     '/shop',
-    img:      'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=85',
-    imgAlt:   'Smartphones',
-    darkText: true,
-  },
-  {
-    label:    'POPULAR PRODUCTS',
-    title:    'iPad Pro',
-    href:     '/shop?category=tablets',
-    img:      'https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=600&q=85',
-    imgAlt:   'iPad Pro',
-    darkText: true,
-  },
-  {
-    label:    'POPULAR PRODUCTS',
-    title:    'Samsung Galaxy',
-    href:     '/shop?brand=Samsung',
-    img:      'https://images.unsplash.com/photo-1610945264803-c22b62d2a7b3?w=600&q=85',
-    imgAlt:   'Samsung Galaxy',
-    darkText: true,
-  },
-  {
-    label:    'POPULAR PRODUCTS',
-    title:    'MacBook Pro',
-    href:     '/shop?category=tablets',
-    img:      'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&q=85',
-    imgAlt:   'MacBook Pro',
-    darkText: true,
-  },
-]
+import Link from 'next/link'
+import { motion } from 'framer-motion'
+import { fadeInUp, staggerContainer } from '@/lib/animations'
 
 export default function PromoBanner() {
   return (
-    <>
-      {/* ══ POPULAR PRODUCTS ════════════════════════
-          Image 2: photo on top, text+link below
-          Card 1 = white text area, rest = dark midnight
-      ═══════════════════════════════════════════════ */}
-      <section style={{ background: 'var(--c-white)', padding: '64px 0' }}>
-        <div className="lm-container">
-          <h2
-            style={{
-              fontFamily:    'var(--font-poppins), sans-serif',
-              fontSize:      26,
-              fontWeight:    700,
-              color:         'var(--c-text)',
-              marginBottom:  24,
-            }}
+    <section className="bg-lm-bg py-20">
+      <motion.div
+        variants={staggerContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        className="max-w-content mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-5"
+      >
+        {/* Card 1 — Trade-In */}
+        <motion.div
+          variants={fadeInUp}
+          className="bg-lm-navy text-white rounded-[20px] p-10 relative overflow-hidden"
+        >
+          {/* Decorative circles */}
+          <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/[.04]" />
+          <div className="absolute -bottom-20 -right-20 w-60 h-60 rounded-full bg-white/[.03]" />
+
+          <span className="text-lm-muted text-[11px] font-black uppercase tracking-[0.1em] block mb-3 relative z-10">
+            Trade-In Offer
+          </span>
+          <h3 className="font-display font-bold text-[24px] tracking-[-0.5px] leading-[1.15] mb-3 relative z-10">
+            Your old phone is worth more than you think
+          </h3>
+          <p className="text-white/60 text-[14px] leading-[1.6] mb-5 relative z-10">
+            Get an instant quote and apply it toward your new purchase
+          </p>
+          <Link
+            href="/contact"
+            className="text-white font-bold text-[13px] border-b border-white/40 pb-0.5 inline-block hover:border-white transition-colors relative z-10"
           >
-            Popular Products
-          </h2>
+            Get Trade-In Quote →
+          </Link>
+        </motion.div>
 
-          <div
-            style={{
-              display:             'grid',
-              gridTemplateColumns: 'repeat(4, 1fr)',
-              gap:                 16,
-            }}
-            className="popular-grid"
+        {/* Card 2 — Same-Day Delivery */}
+        <motion.div
+          variants={fadeInUp}
+          className="bg-lm-accent text-white rounded-[20px] p-10 relative overflow-hidden"
+        >
+          <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/[.08]" />
+
+          <span className="text-white/60 text-[11px] font-black uppercase tracking-[0.1em] block mb-3 relative z-10">
+            Same-Day Delivery
+          </span>
+          <h3 className="font-display font-bold text-[24px] tracking-[-0.5px] leading-[1.15] mb-3 relative z-10">
+            In Jaffna? Get it today.
+          </h3>
+          <p className="text-white/70 text-[14px] leading-[1.6] mb-5 relative z-10">
+            Order before 5PM — your phone arrives same day. Free for orders above Rs. 30,000.
+          </p>
+          <Link
+            href="/about"
+            className="text-white font-bold text-[13px] border-b border-white/40 pb-0.5 inline-block hover:border-white transition-colors relative z-10"
           >
-            {popularCards.map((card, i) => (
-              <Link
-                key={i}
-                href={card.href}
-                style={{
-                  display:        'flex',
-                  flexDirection:  'column',
-                  borderRadius:   16,
-                  overflow:       'hidden',
-                  textDecoration: 'none',
-                  border:         card.darkText
-                    ? 'none'
-                    : '1.5px solid var(--c-border)',
-                  cursor: 'pointer',
-                }}
-              >
-                {/* Photo area */}
-                <div
-                  style={{
-                    position:       'relative',
-                    width:          '100%',
-                    height:         180,
-                    background:     'var(--c-bg)',
-                    flexShrink:     0,
-                  }}
-                >
-                  <Image
-                    src={card.img}
-                    alt={card.imgAlt}
-                    fill
-                    style={{ objectFit: 'cover' }}
-                    unoptimized
-                  />
-                </div>
-
-                {/* Text area */}
-                <div
-                  style={{
-                    padding:    '18px 20px 20px',
-                    background: card.darkText ? 'var(--c-midnight)' : 'var(--c-white)',
-                    flex:       1,
-                    display:    'flex',
-                    flexDirection: 'column',
-                    gap:        6,
-                  }}
-                >
-                  <span
-                    style={{
-                      fontFamily:    'var(--font-poppins), sans-serif',
-                      fontSize:      10,
-                      fontWeight:    700,
-                      textTransform: 'uppercase',
-                      letterSpacing: '1.5px',
-                      color:         card.darkText
-                        ? 'rgba(255,255,255,0.35)'
-                        : 'var(--c-text-3)',
-                    }}
-                  >
-                    {card.label}
-                  </span>
-
-                  <p
-                    style={{
-                      fontFamily: 'var(--font-poppins), sans-serif',
-                      fontSize:   18,
-                      fontWeight: 700,
-                      color:      card.darkText ? '#FFFFFF' : 'var(--c-text)',
-                      lineHeight: 1.2,
-                    }}
-                  >
-                    {card.title}
-                  </p>
-
-                  <span
-                    style={{
-                      fontFamily: 'var(--font-poppins), sans-serif',
-                      fontSize:   13,
-                      fontWeight: 600,
-                      color:      card.darkText
-                        ? 'rgba(255,255,255,0.55)'
-                        : 'var(--c-text)',
-                      marginTop: 6,
-                    }}
-                  >
-                    Shop Now →
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══ TRADE-IN PROMO BANNER ═══════════════════
-          Redesigned: background image, value highlights, feature pills
-      ═══════════════════════════════════════════════ */}
-      <section style={{ background: 'var(--c-white)', padding: '0 0 64px' }}>
-        <div className="lm-container">
-          <div
-            style={{
-              background:    'var(--c-midnight)',
-              borderRadius:  20,
-              padding:       '0',
-              textAlign:     'center',
-              position:      'relative',
-              overflow:      'hidden',
-              display:       'flex',
-              flexDirection: 'column',
-              alignItems:    'center',
-            }}
-          >
-            {/* Background image */}
-            <div style={{
-              position: 'absolute', inset: 0, zIndex: 0,
-            }}>
-              <Image
-                src="https://images.unsplash.com/photo-1556656793-08538906a9f8?w=1400&q=80"
-                alt=""
-                fill
-                style={{ objectFit: 'cover', opacity: 0.15 }}
-                unoptimized
-              />
-            </div>
-
-            {/* Content */}
-            <div style={{ position: 'relative', zIndex: 1, padding: '72px 40px 56px' }}>
-              <span
-                style={{
-                  display:       'inline-flex',
-                  alignItems:    'center',
-                  gap:           8,
-                  fontFamily:    'var(--font-poppins), sans-serif',
-                  fontSize:      11,
-                  fontWeight:    700,
-                  textTransform: 'uppercase',
-                  letterSpacing: '2.5px',
-                  color:         'var(--c-saffron)',
-                  marginBottom:  24,
-                  background:    'rgba(232,147,26,0.12)',
-                  padding:       '8px 20px',
-                  borderRadius:  30,
-                }}
-              >
-                <RefreshCcw size={14} />
-                Trade-In Program
-              </span>
-
-              <h2
-                style={{
-                  fontFamily:    'var(--font-poppins), sans-serif',
-                  fontSize:      'clamp(28px, 4.5vw, 48px)',
-                  fontWeight:    800,
-                  color:         '#fff',
-                  lineHeight:    1.1,
-                  letterSpacing: '-1.5px',
-                  maxWidth:      700,
-                  margin:        '0 auto 16px',
-                }}
-              >
-                Upgrade to the Latest<br />
-                Get Up to <span style={{ color: 'var(--c-saffron)' }}>Rs. 50,000</span> Off
-              </h2>
-
-              <p
-                style={{
-                  fontFamily:    'var(--font-poppins), sans-serif',
-                  fontSize:      15,
-                  fontWeight:    400,
-                  color:         'rgba(255,255,255,0.55)',
-                  maxWidth:      520,
-                  margin:        '0 auto 32px',
-                  lineHeight:    1.65,
-                }}
-              >
-                Bring your old phone — any brand, any condition — and walk out with a brand new device at an unbeatable price.
-              </p>
-
-              {/* Feature pills */}
-              <div style={{
-                display: 'flex', gap: 12, justifyContent: 'center',
-                flexWrap: 'wrap', marginBottom: 36,
-              }}>
-                {[
-                  { icon: <CreditCard size={14} />, text: '0% Installments Available' },
-                  { icon: <RefreshCcw size={14} />, text: 'Free Trade-In Kit' },
-                  { icon: <ArrowRight size={14} />, text: 'Instant Valuation' },
-                ].map((pill, i) => (
-                  <span
-                    key={i}
-                    style={{
-                      display:      'inline-flex',
-                      alignItems:   'center',
-                      gap:          6,
-                      padding:      '8px 16px',
-                      background:   'rgba(255,255,255,0.08)',
-                      border:       '1px solid rgba(255,255,255,0.12)',
-                      borderRadius: 30,
-                      fontFamily:   'var(--font-poppins), sans-serif',
-                      fontSize:     12,
-                      fontWeight:   600,
-                      color:        'rgba(255,255,255,0.75)',
-                    }}
-                  >
-                    {pill.icon}
-                    {pill.text}
-                  </span>
-                ))}
-              </div>
-
-              {/* CTAs */}
-              <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
-                <Link
-                  href="/shop"
-                  style={{
-                    display:       'inline-flex',
-                    alignItems:    'center',
-                    gap:           8,
-                    height:        52,
-                    padding:       '0 36px',
-                    background:    'var(--c-saffron)',
-                    color:         '#fff',
-                    fontFamily:    'var(--font-poppins), sans-serif',
-                    fontSize:      15,
-                    fontWeight:    700,
-                    borderRadius:  10,
-                    textDecoration:'none',
-                    border:        'none',
-                    whiteSpace:    'nowrap',
-                  }}
-                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-saffron-d)' }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-saffron)' }}
-                >
-                  Trade In Now
-                  <ArrowRight size={16} />
-                </Link>
-
-                <a
-                  href="#"
-                  style={{
-                    display:       'inline-flex',
-                    alignItems:    'center',
-                    height:        52,
-                    padding:       '0 36px',
-                    background:    'transparent',
-                    color:         '#fff',
-                    fontFamily:    'var(--font-poppins), sans-serif',
-                    fontSize:      15,
-                    fontWeight:    600,
-                    borderRadius:  10,
-                    border:        '1.5px solid rgba(255,255,255,0.30)',
-                    textDecoration:'none',
-                    whiteSpace:    'nowrap',
-                  }}
-                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.65)' }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.30)' }}
-                >
-                  How It Works
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Responsive */}
-      <style>{`
-        @media (max-width: 768px) {
-          .popular-grid {
-            grid-template-columns: repeat(2, 1fr) !important;
-            gap: 10px !important;
-          }
-        }
-        @media (max-width: 480px) {
-          .popular-grid {
-            grid-template-columns: 1fr !important;
-          }
-        }
-      `}</style>
-    </>
+            See delivery zones →
+          </Link>
+        </motion.div>
+      </motion.div>
+    </section>
   )
 }
